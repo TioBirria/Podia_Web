@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodIA — Prevención del Pie Diabético con IA</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'medical-blue': {
+              50:  '#eef4fb',
+              100: '#d5e5f5',
+              200: '#b0cced',
+              300: '#7aaade',
+              400: '#4884cc',
+              500: '#2563b8',
+              600: '#1a4f9e',
+              700: '#163f80',
+              800: '#153469',
+              900: '#142c58',
+              950: '#0d1c3a',
+            },
+            'olive': {
+              50:  '#f5f7ee',
+              100: '#e8edd8',
+              200: '#d3ddb4',
+              300: '#b6c785',
+              400: '#9ab15f',
+              500: '#7d9641',
+              600: '#617631',
+              700: '#4b5c28',
+              800: '#3d4b23',
+              900: '#354020',
+              950: '#1b220d',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    html { font-family: 'Inter', sans-serif; }
+
+    /* Smooth gradient background for hero */
+    .hero-gradient {
+      background: linear-gradient(135deg, #0d1c3a 0%, #163f80 45%, #1a4f9e 100%);
+    }
+
+    /* Subtle dot grid pattern */
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Glass card effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Glow on featured card */
+    .card-glow {
+      box-shadow: 0 0 0 2px #7d9641, 0 20px 60px rgba(125, 150, 65, 0.25);
+    }
+
+    /* Smooth nav scroll shadow */
+    .nav-scrolled {
+      box-shadow: 0 2px 20px rgba(13, 28, 58, 0.15);
+    }
+
+    /* Animated underline for nav links */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #7d9641;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Pulse ring animation for hero badge */
+    @keyframes pulse-ring {
+      0%   { transform: scale(1); opacity: 0.6; }
+      70%  { transform: scale(1.4); opacity: 0; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: rgba(97, 118, 49, 0.35);
+      animation: pulse-ring 2.2s ease-out infinite;
+    }
+
+    /* Feature card hover lift */
+    .feature-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(13, 28, 58, 0.12);
+    }
+
+    /* Pricing card hover */
+    .pricing-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Button transitions */
+    .btn-primary {
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(125, 150, 65, 0.45);
+    }
+    .btn-secondary {
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+    .btn-blue {
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-blue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 99, 184, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased overflow-x-hidden">
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center group">
+        <img src="LOGO_PODIA1.png" alt="PodIA Logo" class="h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85" />
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <li><a href="#como-funciona" class="nav-link hover:text-medical-blue-800 transition-colors duration-200">Cómo funciona</a></li>
+        <li><a href="#tecnologia" class="nav-link hover:text-medical-blue-800 transition-colors duration-200">Tecnología</a></li>
+        <li><a href="#comprar" class="nav-link hover:text-medical-blue-800 transition-colors duration-200">Comprar</a></li>
+      </ul>
+
+      <!-- CTA button -->
+      <a href="#comprar" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-olive-600 text-white text-sm font-semibold btn-primary">
+        <i class="fa-solid fa-cart-shopping text-xs"></i>
+        Comprar equipo
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors duration-200" aria-label="Menú">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white/98 px-6 py-4 flex flex-col gap-4 text-sm font-medium text-gray-700">
+      <a href="#como-funciona" class="hover:text-medical-blue-700 transition-colors">Cómo funciona</a>
+      <a href="#tecnologia" class="hover:text-medical-blue-700 transition-colors">Tecnología</a>
+      <a href="#comprar" class="hover:text-medical-blue-700 transition-colors">Comprar</a>
+      <a href="#comprar" class="mt-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-olive-600 text-white font-semibold btn-primary">
+        <i class="fa-solid fa-cart-shopping text-xs"></i>
+        Comprar equipo
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="bg-gradient-to-b from-white to-blue-50 min-h-screen flex items-center pt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 md:py-24 grid md:grid-cols-2 gap-10 md:gap-16 items-center w-full">
+
+        <!-- Text -->
+        <div class="space-y-6 md:space-y-7 text-center md:text-left">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-medical-blue-50 border border-medical-blue-200 text-xs font-semibold text-medical-blue-700 uppercase tracking-widest">
+            <span class="relative inline-block w-2 h-2 pulse-ring">
+              <span class="w-2 h-2 rounded-full bg-olive-500 inline-block"></span>
+            </span>
+            IA Médica · Periférica · Edge Computing
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-gray-900">
+            Prevención del
+            <span class="text-olive-600"> Pie Diabético</span>
+            <br />con Inteligencia<br />Artificial Periférica
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-lg mx-auto md:mx-0">
+            Diagnóstico térmico preventivo al alcance de cualquier clínica, 
+            <strong class="text-gray-900 font-semibold">sin necesidad de internet</strong>. 
+            Detecta asimetrías antes de que se conviertan en úlceras.
+          </p>
+
+          <div class="flex flex-wrap gap-3 sm:gap-4 pt-1 justify-center md:justify-start">
+            <a href="#comprar" class="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-olive-600 hover:bg-olive-500 text-white font-semibold text-sm sm:text-base btn-primary shadow-lg shadow-olive-200">
+              <i class="fa-solid fa-bag-shopping"></i>
+              Comprar Equipo
+            </a>
+            <a href="#como-funciona" class="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white border border-gray-300 hover:border-medical-blue-400 hover:bg-medical-blue-50 text-gray-800 font-semibold text-sm sm:text-base btn-secondary shadow-sm">
+              <i class="fa-solid fa-circle-play text-medical-blue-600"></i>
+              Ver Demo
+            </a>
+          </div>
+
+          <!-- Stats row -->
+          <div class="flex flex-wrap justify-center md:justify-start gap-6 sm:gap-8 pt-4 border-t border-gray-200">
+            <div class="text-center md:text-left">
+              <p class="text-xl sm:text-2xl font-extrabold text-gray-900">98%</p>
+              <p class="text-xs text-slate-500 mt-0.5">Sensibilidad diagnóstica</p>
+            </div>
+            <div class="text-center md:text-left">
+              <p class="text-xl sm:text-2xl font-extrabold text-gray-900">&lt;80ms</p>
+              <p class="text-xs text-slate-500 mt-0.5">Inferencia Edge AI</p>
+            </div>
+            <div class="text-center md:text-left">
+              <p class="text-xl sm:text-2xl font-extrabold text-gray-900">0G</p>
+              <p class="text-xs text-slate-500 mt-0.5">Datos enviados a la nube</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual device mockup — oculto en pantallas muy pequeñas, visible desde sm -->
+        <div class="hidden sm:flex relative justify-center items-center">
+          <div class="relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80">
+            <!-- Glow background -->
+            <div class="absolute inset-0 rounded-full bg-medical-blue-200/40 blur-3xl scale-110"></div>
+            <!-- Device card -->
+            <div class="relative bg-white border border-gray-200 shadow-2xl shadow-medical-blue-100 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center gap-4 sm:gap-5 h-full">
+              <!-- Thermal heatmap simulation -->
+              <div class="relative w-32 sm:w-36 h-16 sm:h-20 rounded-xl overflow-hidden shadow-md">
+                <div class="absolute inset-0" style="background: linear-gradient(120deg, #1e3a5f 0%, #2563b8 20%, #4ade80 40%, #facc15 60%, #f97316 80%, #ef4444 100%);"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-white/90 text-xs font-semibold tracking-wide">MAPA TÉRMICO</div>
+              </div>
+              <div class="text-center space-y-1">
+                <div class="flex items-center gap-2 text-olive-600 text-sm font-semibold">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Asimetría detectada
+                </div>
+                <p class="text-slate-500 text-xs">Zona plantar izquierda +2.4°C</p>
+              </div>
+              <!-- Sensor chip -->
+              <div class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-medical-blue-50 border border-medical-blue-200">
+                <i class="fa-solid fa-microchip text-medical-blue-600 text-sm"></i>
+                <span class="text-medical-blue-800 text-xs font-mono font-semibold">MLX90640 · Edge AI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section id="como-funciona" class="py-14 sm:py-20 md:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Section header -->
+        <div class="text-center mb-10 md:mb-16 space-y-3">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-medical-blue-50 text-medical-blue-700 text-xs font-bold uppercase tracking-widest border border-medical-blue-100">
+            Proceso clínico
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-medical-blue-950 tracking-tight">
+            Cómo funciona PodIA
+          </h2>
+          <p class="text-gray-500 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+            Tres pasos simples. Sin configuración compleja. Sin internet. Solo diagnóstico preventivo de alta precisión.
+          </p>
+        </div>
+
+        <!-- Steps grid: 1 col móvil, 2 col tablet, 3 col desktop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 md:gap-8 relative">
+
+          <!-- Connector line (desktop only) -->
+          <div class="hidden md:block absolute top-14 left-1/4 right-1/4 h-px bg-gradient-to-r from-medical-blue-100 via-olive-300 to-medical-blue-100 z-0"></div>
+
+          <!-- Step 1 -->
+          <div class="feature-card relative bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm text-center z-10 group">
+            <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-medical-blue-50 text-medical-blue-700 text-xl sm:text-2xl mb-4 sm:mb-5 group-hover:bg-medical-blue-700 group-hover:text-white transition-colors duration-300">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+            <div class="text-xs font-bold text-olive-600 uppercase tracking-widest mb-2">Paso 01</div>
+            <h3 class="text-lg sm:text-xl font-bold text-medical-blue-950 mb-3">Escanea</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Captura mapas térmicos plantares de alta resolución con el sensor infrarrojo <strong class="text-gray-700">MLX90640</strong> en segundos. Sin contacto, sin incomodidad.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="feature-card relative bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm text-center z-10 group">
+            <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-olive-50 text-olive-700 text-xl sm:text-2xl mb-4 sm:mb-5 group-hover:bg-olive-600 group-hover:text-white transition-colors duration-300">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="text-xs font-bold text-olive-600 uppercase tracking-widest mb-2">Paso 02</div>
+            <h3 class="text-lg sm:text-xl font-bold text-medical-blue-950 mb-3">Analiza</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Procesamiento <strong class="text-gray-700">Edge AI en menos de 80ms</strong> directamente en el dispositivo. Sin latencia, sin privacidad comprometida, sin nube.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="feature-card relative bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm text-center z-10 group sm:col-span-2 md:col-span-1">
+            <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-medical-blue-50 text-medical-blue-700 text-xl sm:text-2xl mb-4 sm:mb-5 group-hover:bg-medical-blue-700 group-hover:text-white transition-colors duration-300">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <div class="text-xs font-bold text-olive-600 uppercase tracking-widest mb-2">Paso 03</div>
+            <h3 class="text-lg sm:text-xl font-bold text-medical-blue-950 mb-3">Previene</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">
+              Visualiza asimetrías térmicas y zonas de riesgo en tu <strong class="text-gray-700">smartphone vía red local WiFi</strong>. Actúa antes de que aparezca la úlcera.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TECNOLOGÍA ===================== -->
+    <section id="tecnologia" class="py-14 sm:py-20 md:py-24 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+
+          <!-- Text side -->
+          <div class="space-y-6 md:space-y-7 text-center md:text-left">
+            <div>
+              <span class="inline-block px-4 py-1.5 rounded-full bg-olive-100 text-olive-700 text-xs font-bold uppercase tracking-widest border border-olive-200 mb-4">
+                Stack Tecnológico
+              </span>
+              <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-medical-blue-950 tracking-tight leading-tight">
+                Inteligencia Artificial<br />que funciona sin WiFi.
+              </h2>
+            </div>
+            <p class="text-gray-500 leading-relaxed text-sm sm:text-base">
+              PodIA integra un modelo de red neuronal convolucional optimizado para ejecutarse 
+              en hardware embebido de bajo consumo. La privacidad del paciente está garantizada: 
+              <strong class="text-gray-700">ningún dato sale del dispositivo</strong>.
+            </p>
+
+            <!-- Tech pills -->
+            <div class="flex flex-wrap gap-2 sm:gap-3 justify-center md:justify-start">
+              <span class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 shadow-sm">
+                <i class="fa-solid fa-temperature-half text-olive-600"></i> MLX90640 IR Sensor
+              </span>
+              <span class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 shadow-sm">
+                <i class="fa-solid fa-brain text-medical-blue-600"></i> TensorFlow Lite
+              </span>
+              <span class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 shadow-sm">
+                <i class="fa-solid fa-wifi text-olive-600"></i> Red Local WiFi
+              </span>
+              <span class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 shadow-sm">
+                <i class="fa-solid fa-battery-full text-medical-blue-600"></i> Batería de Litio
+              </span>
+              <span class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white border border-gray-200 text-xs sm:text-sm font-medium text-gray-700 shadow-sm">
+                <i class="fa-solid fa-lock text-olive-600"></i> 100% Offline
+              </span>
+            </div>
+
+            <!-- Feature list -->
+            <ul class="space-y-3 text-sm text-gray-600 text-left">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Procesamiento Edge: inferencia en <strong class="text-gray-800">&lt;80ms</strong> sin conexión a internet</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Resolución térmica de <strong class="text-gray-800">32×24 píxeles</strong> con precisión de ±0.5°C</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Actualizaciones de algoritmos OTA vía USB o red local</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Licencia Auracore: <strong class="text-gray-800">diagnósticos ilimitados</strong> con tu plan activo</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Visual spec card -->
+          <div class="relative mt-4 md:mt-0">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-medical-blue-100 to-olive-100 blur-2xl opacity-50"></div>
+            <div class="relative bg-white rounded-2xl border border-gray-200 shadow-xl p-6 sm:p-8 space-y-5 sm:space-y-6">
+              <div class="flex items-center gap-3 pb-4 border-b border-gray-100">
+                <div class="w-10 h-10 rounded-xl bg-medical-blue-800 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-microchip text-olive-400"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-medical-blue-950 text-sm">PodIA Escáner</p>
+                  <p class="text-gray-400 text-xs">Especificaciones técnicas</p>
+                </div>
+                <div class="ml-auto px-2.5 py-1 rounded-full bg-olive-100 text-olive-700 text-xs font-bold shrink-0">v1.0</div>
+              </div>
+
+              <!-- Specs -->
+              <div class="space-y-1 text-sm">
+                <div class="flex justify-between items-center py-2 border-b border-gray-50 gap-4">
+                  <span class="text-gray-500 shrink-0">Sensor térmico</span>
+                  <span class="font-semibold text-gray-800 text-right">MLX90640 32×24</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-gray-50 gap-4">
+                  <span class="text-gray-500 shrink-0">Latencia IA</span>
+                  <span class="font-semibold text-olive-700">&lt; 80 ms</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-gray-50 gap-4">
+                  <span class="text-gray-500 shrink-0">Conectividad</span>
+                  <span class="font-semibold text-gray-800">WiFi AP Local</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-gray-50 gap-4">
+                  <span class="text-gray-500 shrink-0">Autonomía</span>
+                  <span class="font-semibold text-gray-800">8 horas</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-gray-50 gap-4">
+                  <span class="text-gray-500 shrink-0">Conexión a internet</span>
+                  <span class="font-semibold text-red-500">No requerida</span>
+                </div>
+                <div class="flex justify-between items-center py-2 gap-4">
+                  <span class="text-gray-500 shrink-0">Privacidad de datos</span>
+                  <span class="font-semibold text-olive-700">100% local</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRICING / COMPRAR ===================== -->
+    <section id="comprar" class="py-14 sm:py-20 md:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Section header -->
+        <div class="text-center mb-10 md:mb-16 space-y-3">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-olive-100 text-olive-700 text-xs font-bold uppercase tracking-widest border border-olive-200">
+            Planes y Precios
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-medical-blue-950 tracking-tight">
+            Comienza hoy. Escala cuando quieras.
+          </h2>
+          <p class="text-gray-500 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+            Adquiere tu equipo físico y elige el plan de inteligencia artificial que mejor se adapte al volumen de tu clínica.
+          </p>
+        </div>
+
+        <!-- Pricing cards: 1 col móvil, 2 col tablet, 3 col desktop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-start">
+
+          <!-- Card 1: Hardware -->
+          <div class="pricing-card bg-white rounded-2xl border border-gray-200 p-8 shadow-sm flex flex-col">
+            <div class="mb-1">
+              <div class="w-11 h-11 rounded-xl bg-medical-blue-50 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-cube text-medical-blue-700 text-lg"></i>
+              </div>
+              <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Hardware</p>
+              <h3 class="font-bold text-medical-blue-950 text-xl mb-5">Escáner PodIA</h3>
+            </div>
+
+            <div class="mb-6 pb-6 border-b border-gray-100">
+              <div class="flex items-end gap-1">
+                <span class="text-4xl font-extrabold text-medical-blue-950">$5,000</span>
+                <span class="text-gray-400 text-base mb-1.5">MXN</span>
+              </div>
+              <p class="text-gray-400 text-sm mt-1">Pago único</p>
+            </div>
+
+            <ul class="space-y-3 mb-8 flex-1 text-sm text-gray-600">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-medical-blue-500 mt-0.5 shrink-0"></i>
+                <span>Equipo físico PodIA</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-medical-blue-500 mt-0.5 shrink-0"></i>
+                <span>Batería de litio integrada</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-medical-blue-500 mt-0.5 shrink-0"></i>
+                <span>Estuche clínico resistente</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-medical-blue-500 mt-0.5 shrink-0"></i>
+                <span><strong class="text-gray-700">1 mes gratis</strong> de licencia Auracore</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-medical-blue-500 mt-0.5 shrink-0"></i>
+                <span>Garantía de fabricante (1 año)</span>
+              </li>
+            </ul>
+
+            <a href="#" class="btn-blue inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-xl bg-gray-900 hover:bg-gray-700 text-white font-semibold text-sm shadow-md transition-colors duration-200">
+              <i class="fa-solid fa-bag-shopping"></i>
+              Comprar Equipo
+            </a>
+          </div>
+
+          <!-- Card 2: Licencia Mensual -->
+          <div class="pricing-card bg-white rounded-2xl border border-gray-200 p-8 shadow-sm flex flex-col">
+            <div class="mb-1">
+              <div class="w-11 h-11 rounded-xl bg-gray-100 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-calendar-days text-gray-600 text-lg"></i>
+              </div>
+              <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Software</p>
+              <h3 class="font-bold text-medical-blue-950 text-xl mb-5">Licencia Mensual</h3>
+            </div>
+
+            <div class="mb-6 pb-6 border-b border-gray-100">
+              <div class="flex items-end gap-1">
+                <span class="text-4xl font-extrabold text-medical-blue-950">$990</span>
+                <span class="text-gray-400 text-base mb-1.5">MXN</span>
+              </div>
+              <p class="text-gray-400 text-sm mt-1">Por mes · Cancele cuando quiera</p>
+            </div>
+
+            <ul class="space-y-3 mb-8 flex-1 text-sm text-gray-600">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-gray-500 mt-0.5 shrink-0"></i>
+                <span>Acceso al modelo de IA <strong class="text-gray-700">Auracore</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-gray-500 mt-0.5 shrink-0"></i>
+                <span>Diagnósticos ilimitados</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-gray-500 mt-0.5 shrink-0"></i>
+                <span>Soporte técnico 24/7</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-gray-500 mt-0.5 shrink-0"></i>
+                <span>Actualizaciones de algoritmo</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-gray-500 mt-0.5 shrink-0"></i>
+                <span>Acceso a futuras funciones de análisis</span>
+              </li>
+            </ul>
+
+            <a href="#" class="inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-xl border-2 border-gray-300 hover:border-medical-blue-500 hover:text-medical-blue-700 text-gray-700 font-semibold text-sm transition-colors duration-200">
+              <i class="fa-solid fa-calendar-check"></i>
+              Elegir Mensual
+            </a>
+          </div>
+
+          <!-- Card 3: Licencia Anual (Featured) -->
+          <div class="pricing-card card-glow relative bg-white rounded-2xl p-8 flex flex-col overflow-hidden lg:-mt-4 sm:col-span-2 lg:col-span-1 shadow-xl">
+
+            <!-- Popular badge -->
+            <div class="absolute top-0 left-0 right-0 flex justify-center">
+              <div class="px-5 py-1.5 rounded-b-xl bg-olive-600 text-white text-xs font-bold uppercase tracking-widest shadow">
+                Más popular · Ahorra 16%
+              </div>
+            </div>
+
+            <div class="mb-1 mt-7">
+              <div class="w-11 h-11 rounded-xl bg-olive-100 flex items-center justify-center mb-4">
+                <i class="fa-solid fa-star text-olive-600 text-lg"></i>
+              </div>
+              <p class="text-xs font-bold text-olive-600 uppercase tracking-wider mb-1">Software · Mejor valor</p>
+              <h3 class="font-bold text-medical-blue-950 text-xl mb-5">Licencia Anual</h3>
+            </div>
+
+            <div class="mb-6 pb-6 border-b border-olive-100">
+              <div class="flex items-end gap-1">
+                <span class="text-4xl font-extrabold text-medical-blue-950">$9,900</span>
+                <span class="text-gray-400 text-base mb-1.5">MXN</span>
+              </div>
+              <p class="text-olive-600 text-sm mt-1 font-medium">Por año · 2 meses gratis</p>
+            </div>
+
+            <ul class="space-y-3 mb-8 flex-1 text-sm text-gray-600">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Todos los beneficios de <strong class="text-gray-700">Auracore</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Diagnósticos ilimitados</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Soporte técnico <strong class="text-gray-700">prioritario</strong> 24/7</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Actualizaciones continuas de algoritmo</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-check text-olive-600 mt-0.5 shrink-0"></i>
+                <span>Acceso <strong class="text-gray-700">anticipado</strong> a nuevas funciones</span>
+              </li>
+            </ul>
+
+            <a href="#" class="btn-primary inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-xl bg-olive-600 hover:bg-olive-500 text-white font-semibold text-sm shadow-lg shadow-olive-200">
+              <i class="fa-solid fa-bolt"></i>
+              Elegir Anual
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Trust line -->
+        <p class="text-center text-gray-400 text-sm mt-12">
+          <i class="fa-solid fa-shield-halved text-olive-500 mr-1"></i>
+          Pago seguro · Factura electrónica incluida · Envío a toda la República Mexicana
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ===================== CTA BANNER ===================== -->
+    <section class="bg-gradient-to-b from-blue-50 to-medical-blue-100 py-14 sm:py-18 md:py-20 border-t border-medical-blue-200/60">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5 sm:space-y-6">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+          Empieza a prevenir hoy.
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          Cada diagnóstico temprano puede evitar una amputación. 
+          Equipa tu clínica con tecnología que marca la diferencia.
+        </p>
+        <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
+          <a href="#comprar" class="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-olive-600 hover:bg-olive-500 text-white font-semibold text-sm sm:text-base btn-primary shadow-lg shadow-olive-200">
+            <i class="fa-solid fa-bag-shopping"></i>
+            Adquirir PodIA
+          </a>
+          <a href="mailto:contacto@podia.mx" class="inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-white border border-gray-300 hover:border-medical-blue-400 hover:bg-medical-blue-50 text-gray-800 font-semibold text-sm sm:text-base btn-secondary shadow-sm">
+            <i class="fa-solid fa-envelope text-medical-blue-600"></i>
+            Contactar ventas
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-medical-blue-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-10">
+
+      <!-- Brand -->
+      <div class="space-y-4 sm:col-span-2 md:col-span-1">
+        <div class="flex items-center">
+          <img src="LOGO_PODIA1.png" alt="PodIA Logo" class="h-9 w-auto object-contain brightness-0 invert" />
+        </div>
+        <p class="text-blue-200/60 text-sm leading-relaxed">
+          Innovación tecnológica para la salud preventiva.<br />
+          Edge AI al servicio del médico, no de la nube.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/8 hover:bg-white/15 flex items-center justify-center text-blue-200/70 hover:text-white transition-colors duration-200">
+            <i class="fa-brands fa-x-twitter text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/8 hover:bg-white/15 flex items-center justify-center text-blue-200/70 hover:text-white transition-colors duration-200">
+            <i class="fa-brands fa-linkedin-in text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/8 hover:bg-white/15 flex items-center justify-center text-blue-200/70 hover:text-white transition-colors duration-200">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-200/50 mb-4">Producto</p>
+        <ul class="space-y-2.5 text-sm text-blue-200/70">
+          <li><a href="#como-funciona" class="hover:text-white transition-colors duration-200">Cómo funciona</a></li>
+          <li><a href="#tecnologia" class="hover:text-white transition-colors duration-200">Tecnología</a></li>
+          <li><a href="#comprar" class="hover:text-white transition-colors duration-200">Precios</a></li>
+          <li><a href="#" class="hover:text-white transition-colors duration-200">Soporte técnico</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-200/50 mb-4">Contacto</p>
+        <ul class="space-y-3 text-sm text-blue-200/70">
+          <li class="flex items-center gap-2.5">
+            <i class="fa-solid fa-envelope text-olive-500 w-4"></i>
+            <a href="mailto:contacto@podia.mx" class="hover:text-white transition-colors duration-200">contacto@podia.mx</a>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="fa-solid fa-location-dot text-olive-500 w-4"></i>
+            <span>México · Startup tecnológica</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="fa-solid fa-circle text-olive-500 w-4 text-xs"></i>
+            <span>Disponible en toda la República</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/8 px-4 sm:px-6 py-5">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-200/40 text-center sm:text-left">
+        <p>&copy; 2026 PodIA. Innovación tecnológica para la salud. Todos los derechos reservados.</p>
+        <div class="flex gap-5">
+          <a href="#" class="hover:text-blue-200/70 transition-colors duration-200">Privacidad</a>
+          <a href="#" class="hover:text-blue-200/70 transition-colors duration-200">Términos de uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JS ===================== -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      mobileMenu.classList.toggle('flex', isHidden);
+      menuToggle.innerHTML = isHidden
+        ? '<i class="fa-solid fa-xmark text-lg"></i>'
+        : '<i class="fa-solid fa-bars text-lg"></i>';
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars text-lg"></i>';
+      });
+    });
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>
